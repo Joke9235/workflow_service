@@ -1,0 +1,15 @@
+###################################################################################################
+## feign, ribbon, hystrix
+###################################################################################################
+feign:
+  httpclient:
+    disableSslValidation: true
+    enabled: true
+  okhttp:
+    enabled: false
+  client:
+    config:
+      default:
+        logger-level: FULL
+        connect-timeout: 10000
+        read-timeout: 60000

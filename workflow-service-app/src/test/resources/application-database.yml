@@ -1,0 +1,23 @@
+###################################################################################################
+## Test Database Config
+###################################################################################################
+spring:
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    url: ${db.url}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${db.user}
+    password: ${db.passwd}
+    hikari:
+      pool-name: WorkflowTestPool
+      minimum-idle: 5
+      maximum-pool-size: 20
+      connection-timeout: 20000
+      idle-timeout: 300000
+      max-lifetime: 1800000
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-enums-package: com.example.workflow.constant
+  configuration:
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl

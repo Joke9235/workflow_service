@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:activiti="http://activiti.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" typeLanguage="http://www.w3.org/2001/XMLSchema" expressionLanguage="http://www.w3.org/1999/XPath" targetNamespace="http://www.activiti.org/processdef">
+  <process id="makerChecker" name="makerChecker" isExecutable="true">
+    <startEvent id="sid-2d5345a6-25ea-4c9c-b4f3-26810fb69cd8"/>
+    <userTask id="makerTask" name="MakerProcess" activiti:assignee="${maker}">
+      <extensionElements>
+        <activiti:taskListener event="create" delegateExpression="${wkflTaskListener}"/>
+        <activiti:taskListener event="assignment" delegateExpression="${wkflTaskListener}"/>
+        <activiti:taskListener event="complete" delegateExpression="${wkflTaskListener}"/>
+      </extensionElements>
+    </userTask>
+    <userTask id="checkerTask" name="CheckerApprove" activiti:assignee="${checker}">
+      <extensionElements>
+        <activiti:taskListener event="create" delegateExpression="${wkflTaskListener}"/>
+        <activiti:taskListener event="assignment" delegateExpression="${wkflTaskListener}"/>
+        <activiti:taskListener event="complete" delegateExpression="${wkflTaskListener}"/>
+      </extensionElements>
+    </userTask>
+    <exclusiveGateway id="sid-gw-check" name="ApprovalResult"/>
+    <endEvent id="sid-55b3e0fa-49b4-464a-b2bc-404b0e5470fd"/>
+    <sequenceFlow id="sid-db8cfafa-6324-4633-97f0-dc0e29255be3" sourceRef="sid-2d5345a6-25ea-4c9c-b4f3-26810fb69cd8" targetRef="makerTask"/>
+    <sequenceFlow id="sid-969e9122-affe-4cbd-a96f-ae3fbb98e58a" sourceRef="makerTask" targetRef="checkerTask"/>
+    <sequenceFlow id="sid-to-gw" sourceRef="checkerTask" targetRef="sid-gw-check"/>
+    <sequenceFlow id="sid-0b56ac30-7ff4-431b-8102-cb855e3f540d" sourceRef="sid-gw-check" targetRef="sid-55b3e0fa-49b4-464a-b2bc-404b0e5470fd" name="Pass">
+      <conditionExpression xsi:type="tFormalExpression">${action == 'pass'}</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="sid-3399e415-16d6-40ed-b3b4-8603778ef734" sourceRef="sid-gw-check" targetRef="makerTask" name="Return">
+      <conditionExpression xsi:type="tFormalExpression">${action == 'return'}</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="sid-1573ff0e-e3f9-4b4e-bde3-376617e1691d" sourceRef="sid-gw-check" targetRef="sid-55b3e0fa-49b4-464a-b2bc-404b0e5470fd" name="Reject">
+      <conditionExpression xsi:type="tFormalExpression">${action == 'reject'}</conditionExpression>
+    </sequenceFlow>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_makerChecker">
+    <bpmndi:BPMNPlane bpmnElement="makerChecker" id="BPMNPlane_makerChecker">
+      <bpmndi:BPMNShape id="shape-c4c92642-7a82-430b-9fb1-0e3cd926f581" bpmnElement="sid-2d5345a6-25ea-4c9c-b4f3-26810fb69cd8">
+        <omgdc:Bounds x="-95.0" y="-30.0" width="30.0" height="30.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-518e4f19-741d-42ab-8440-780430631112" bpmnElement="checkerTask">
+        <omgdc:Bounds x="100.0" y="-55.0" width="100.0" height="80.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-5b02815a-7a38-4f79-a512-8d12f036cb6a" bpmnElement="sid-55b3e0fa-49b4-464a-b2bc-404b0e5470fd">
+        <omgdc:Bounds x="365.0" y="-30.0" width="30.0" height="30.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-783d0ffc-9440-4e29-aa8b-fa6ae9e4efcc" bpmnElement="makerTask">
+        <omgdc:Bounds x="-35.0" y="-55.0" width="100.0" height="80.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-gw" bpmnElement="sid-gw-check">
+        <omgdc:Bounds x="230.0" y="-40.0" width="50.0" height="50.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge-b43273dc-7812-4e12-8b1e-ba98176c50b8" bpmnElement="sid-db8cfafa-6324-4633-97f0-dc0e29255be3">
+        <omgdi:waypoint x="-65.0" y="-15.0"/>
+        <omgdi:waypoint x="-35.0" y="-15.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-43394bd9-b320-43b4-8f6d-9dd8c4a3de52" bpmnElement="sid-969e9122-affe-4cbd-a96f-ae3fbb98e58a">
+        <omgdi:waypoint x="65.0" y="-15.0"/>
+        <omgdi:waypoint x="100.0" y="-15.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-to-gw" bpmnElement="sid-to-gw">
+        <omgdi:waypoint x="200.0" y="-15.0"/>
+        <omgdi:waypoint x="229.99998" y="-15.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-4fefd2fb-a7bb-4a5f-9f5c-0b71318a1c05" bpmnElement="sid-0b56ac30-7ff4-431b-8102-cb855e3f540d">
+        <omgdi:waypoint x="280.0" y="-15.0"/>
+        <omgdi:waypoint x="280.0" y="-15.0"/>
+        <omgdi:waypoint x="365.0" y="-15.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-71a25d9b-b527-4e60-ac3c-7046c192f90e" bpmnElement="sid-3399e415-16d6-40ed-b3b4-8603778ef734">
+        <omgdi:waypoint x="254.99998" y="10.0"/>
+        <omgdi:waypoint x="255.0" y="80.0"/>
+        <omgdi:waypoint x="15.0" y="80.0"/>
+        <omgdi:waypoint x="15.0" y="25.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-12621bb3-a3f1-492b-906e-2320e86cb9f6" bpmnElement="sid-1573ff0e-e3f9-4b4e-bde3-376617e1691d">
+        <omgdi:waypoint x="255.0" y="-40.0"/>
+        <omgdi:waypoint x="255.0" y="-106.25"/>
+        <omgdi:waypoint x="380.00003" y="-106.25"/>
+        <omgdi:waypoint x="380.0" y="-22.5"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

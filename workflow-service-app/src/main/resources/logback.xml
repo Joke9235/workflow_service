@@ -1,0 +1,31 @@
+<configuration scan="true" scanPeriod="1800 seconds" debug="false">
+  <springProperty scope="context" name="appName" source="spring.application.name"/>
+  <property name="LOG_HOME" value="./logs" />
+  <!--格式化输出：%d表示日期，%thread表示线程名，%-5level：级别从左显示5个字符宽度%msg：日志消息，%n是换行符-->
+  <property name="LOG_PATTERN" value="[%-5level][%d{yyyy-MM-dd HH:mm:ss.SSS}][${appName},%X{traceId:-},%X{spanId:-}][%thread][%logger{50}][%line] - %msg%n" />
+
+  <!-- 按照每天生成日志文件 -->
+  <appender name="FILE"  class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <file>${LOG_HOME}/workflow-service.log</file>
+    <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+      <!-- 滚动时产生的文件的存放位置及文件名称 %d{yyyy-MM-dd}：按天进行日志滚动%i：当文件大小超过maxFileSize时，按照i进行文件滚动 -->
+      <fileNamePattern>${LOG_HOME}/workflow-service.log.%d{yyyy-MM-dd}-%i</fileNamePattern>
+      <maxHistory>30</maxHistory>
+      <maxFileSize>2048MB</maxFileSize>
+      <totalSizeCap>40GB</totalSizeCap>
+    </rollingPolicy>
+    <encoder>
+      <pattern>${LOG_PATTERN}</pattern>
+      <charset>UTF-8</charset>
+    </encoder>
+  </appender>
+  <appender name="AsyncFile" class="ch.qos.logback.classic.AsyncAppender">
+    <discardingThreshold>0</discardingThreshold>
+    <queueSize>10000</queueSize>
+    <appender-ref ref="FILE"/>
+  </appender>
+
+  <root level="INFO">
+    <appender-ref ref="AsyncFile"/>
+  </root>
+</configuration>

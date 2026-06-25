@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: workflow-service
+  main:
+    allow-bean-definition-overriding: true
+  profiles:
+    include: variable, https, database, feign

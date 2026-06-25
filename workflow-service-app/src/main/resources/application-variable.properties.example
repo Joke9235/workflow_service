@@ -1,0 +1,6 @@
+###################################################################################################
+## Variable Config
+###################################################################################################
+db.url=jdbc:mysql://<host>:<port>/workflow?allowMultiQueries=true&useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=GMT%2B8&autoReconnect=true
+db.user=<username>
+db.passwd=<password>

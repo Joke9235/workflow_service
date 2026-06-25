@@ -1,0 +1,26 @@
+<configuration scan="false" debug="false">
+  <springProperty scope="context" name="appName" source="spring.application.name"/>
+  <property name="LOG_HOME" value="../logs" />
+  <property name="LOG_PATTERN" value="[%-5level][%d{yyyy-MM-dd HH:mm:ss.SSS}][${appName},%X{traceId:-},%X{spanId:-}][%thread][%logger{50}][%line] - %msg%n" />
+
+  <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <file>${LOG_HOME}/workflow-service-test.log</file>
+    <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+      <fileNamePattern>${LOG_HOME}/workflow-service-test.log.%d{yyyy-MM-dd}-%i</fileNamePattern>
+      <maxHistory>7</maxHistory>
+      <maxFileSize>256MB</maxFileSize>
+      <totalSizeCap>2GB</totalSizeCap>
+    </rollingPolicy>
+    <encoder>
+      <pattern>${LOG_PATTERN}</pattern>
+      <charset>UTF-8</charset>
+    </encoder>
+  </appender>
+
+<!--  <logger name="com.example.workflow.dal.dao" level="DEBUG" />-->
+<!--  <logger name="org.activiti.engine.impl.persistence" level="DEBUG" />-->
+
+  <root level="INFO">
+    <appender-ref ref="FILE"/>
+  </root>
+</configuration>
